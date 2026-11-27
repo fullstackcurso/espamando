@@ -1,0 +1,83 @@
+:root{--fondo:#0d1117;--panel:#161b22;--borde:#30363d;--texto:#e6edf3;--suave:#8b949e;--acento:#2f81f7;--ok:#3fb950;--mal:#f85149;
+  --cara1:#323a44;--cara2:#1f252d;--filo:#3d4550;--canto:#0a0d11;--cuerpo1:#1d232b;--cuerpo2:#12161c;
+  --azul1:#4b93f8;--azul2:#2470dc;--azulfilo:#5aa0ff;--azulcanto:#123d7a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--fondo);color:var(--texto);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding:max(12px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));max-width:480px;margin:0 auto;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:4px;margin-bottom:12px}
+h1{font-size:1.1em;font-weight:600;white-space:nowrap}
+#conexion{font-size:.8em;color:var(--suave);text-align:right;margin-left:auto}
+#conexion::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--suave);margin-right:6px;vertical-align:middle}
+#conexion.on{color:var(--ok)}#conexion.on::before{background:var(--ok)}
+#conexion.off{color:var(--mal)}#conexion.off::before{background:var(--mal)}
+.tarjeta{background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:12px}
+.fila{display:flex;gap:8px}
+input{flex:1;min-width:0;background:var(--fondo);color:var(--texto);border:1px solid var(--borde);border-radius:10px;padding:12px;font-size:1em;user-select:text;-webkit-user-select:text}
+input:focus{outline:2px solid var(--acento);border-color:transparent}
+button{font:inherit;color:var(--texto);touch-action:manipulation;cursor:pointer}
+/* Tecla de mando: cara con degradado y canto oscuro dibujado debajo; al pulsar se hunde 3 px y se
+   ilumina con el acento, para que se note en pantalla táctil */
+.tecla,.primario{background:linear-gradient(var(--cara1),var(--cara2));border:1px solid var(--filo);border-radius:16px;
+  min-height:52px;padding:0 14px;box-shadow:0 4px 0 var(--canto);transition:transform 60ms,box-shadow 60ms}
+.tecla:active,.tecla.pulsado{transform:translateY(3px);box-shadow:0 1px 0 var(--canto);
+  background:linear-gradient(#3f4956,#29313b);border-color:var(--acento)}
+.primario,.ok{background:linear-gradient(var(--azul1),var(--azul2));border:1px solid var(--azulfilo);box-shadow:0 4px 0 var(--azulcanto);font-weight:600}
+.primario{border-radius:12px;padding:0 18px}
+.primario:active,.ok:active,.ok.pulsado{transform:translateY(3px);box-shadow:0 1px 0 var(--azulcanto);
+  background:linear-gradient(#5d9ff9,#2f7ae6);border-color:var(--azulfilo)}
+.fila.centrada{justify-content:center}
+#aviso,#estado-aviso{font-size:.85em;color:var(--suave);margin-top:8px}
+#aviso:empty,#estado-aviso:empty{display:none}
+#aviso.mal,#estado-aviso.mal{color:var(--mal)}#aviso.ok{color:var(--ok)}
+/* Cuerpo del mando */
+.mando{background:linear-gradient(var(--cuerpo1),var(--cuerpo2));border:1px solid var(--borde);border-radius:28px;
+  padding:18px 16px 20px;margin-bottom:14px}
+.fila3{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;margin:4px 0 10px}
+.hueco{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hueco span{font-size:.72em;color:var(--suave)}
+.redonda{width:56px;height:56px;min-height:0;padding:0;border-radius:50%;font-size:1.3em}
+.redonda.grande{width:76px;height:76px}
+.tecla svg{width:24px;height:24px;fill:currentColor;vertical-align:middle}
+.redonda.grande svg{width:30px;height:30px}
+.tecla svg .raya{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* Cruceta: aro con las cuatro flechas y OK en el centro */
+.cruceta{position:relative;width:236px;height:236px;margin:8px auto 18px;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%,#2e363f,#1a1f26 70%);border:1px solid var(--filo);
+  box-shadow:0 5px 0 var(--canto),inset 0 1px 0 rgba(255,255,255,.06)}
+.flecha{position:absolute;width:72px;height:72px;background:transparent;border:0;border-radius:50%;font-size:1.25em;color:#c9d1d9}
+.flecha:active,.flecha.pulsado{background:rgba(47,129,247,.25);color:#fff}
+.arriba{top:4px;left:81px}.abajo{bottom:4px;left:81px}.izquierda{left:4px;top:81px}.derecha{right:4px;top:81px}
+.ok{position:absolute;left:63px;top:63px;width:108px;height:108px;min-height:0;padding:0;border-radius:50%;font-weight:700;font-size:1.2em}
+/* Volumen y salto: balancines verticales como los de un mando */
+.centro{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;margin:6px 0 34px}
+.balancin{display:flex;flex-direction:column;align-items:center;background:linear-gradient(var(--cara1),var(--cara2));
+  border:1px solid var(--filo);border-radius:36px;box-shadow:0 4px 0 var(--canto);overflow:hidden}
+.balancin .tecla{width:100%;height:64px;border:0;border-radius:0;box-shadow:none;background:transparent;font-size:1.15em;font-weight:600}
+.balancin .tecla:active,.balancin .tecla.pulsado{background:rgba(47,129,247,.3);transform:none;box-shadow:none}
+.balancin span{font-size:.7em;color:var(--suave);letter-spacing:.08em;padding:2px 0}
+.columna{display:flex;flex-direction:column;align-items:center;gap:14px}
+/* El rótulo de Silencio no ocupa sitio en la columna: así ⏯ queda a la altura de lo alto de los
+   balancines y Silencio a la de su base, y el bloque no se descentra hacia abajo */
+.columna .hueco{position:relative}
+.columna .hueco span{position:absolute;top:100%;margin-top:6px;white-space:nowrap}
+.teclas3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.teclas3 .tecla{font-size:.88em;padding:0 6px}
+#btn-estado{width:100%}
+button:disabled{opacity:.6;cursor:default}
+#reproduce{margin-top:12px}
+#titulo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+/* La barra es un <progress>: se rellena con su atributo value, sin style en línea (la CSP no lo admite) */
+progress{display:block;width:100%;height:4px;border:0;border-radius:2px;overflow:hidden;background:var(--borde);color:var(--acento);-webkit-appearance:none;appearance:none}
+progress::-webkit-progress-bar{background:var(--borde)}
+progress::-webkit-progress-value{background:var(--acento)}
+progress::-moz-progress-bar{background:var(--acento)}
+#tiempo{font-size:.8em;color:var(--suave);margin-top:4px}
+#cupo{text-align:center;font-size:.85em;color:var(--suave);margin:0 0 14px}
+body.bloqueado button[data-a],body.bloqueado #btn-estado{opacity:.45;pointer-events:none}
+#desvincular{text-align:center;margin-bottom:14px}
+.pequeno{min-height:38px;padding:0 12px;background:transparent;border:1px solid var(--borde);border-radius:12px;color:var(--suave);font-size:.8em}
+#confirmar{margin-top:12px}
+p.pie{text-align:center;font-size:.85em;color:var(--suave);margin:18px 0 6px}
+p.pie a{color:var(--acento)}
+p.ayuda{color:var(--suave);font-size:.9em;margin-bottom:10px}

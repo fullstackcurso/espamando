@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Loiolink Remote</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><h1>Loiolink Remote</h1><span id="conexion" hidden></span></header>
+
+<section id="inicio">
+  <div class="tarjeta">
+    <p class="ayuda">Abre el enlace o escanea el QR de «Fuera de casa» en la tele.</p>
+  </div>
+</section>
+
+<section id="mando" hidden>
+  <div class="tarjeta">
+    <form id="form-texto" class="fila">
+      <input id="texto" maxlength="500" placeholder="Escribe la búsqueda" autocomplete="off" enterkeyhint="send" aria-label="Texto para la tele">
+      <button class="primario" type="submit">Enviar</button>
+    </form>
+    <div id="aviso"></div>
+  </div>
+
+  <!-- Cuerpo del mando: teclas con relieve, cruceta redonda y balancines como un mando de verdad -->
+  <div class="mando">
+    <div class="fila3">
+      <div class="hueco"><button data-a="menu" class="tecla redonda" aria-label="Menú">☰</button><span>Menú</span></div>
+      <div class="hueco"><button data-a="inicio" class="tecla redonda" aria-label="Inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 8.5H19V21h-5v-6h-4v6H5v-9.5H2.5z"/></svg></button><span>Inicio</span></div>
+      <div class="hueco"><button data-a="info" class="tecla redonda" aria-label="Información">ⓘ</button><span>Info</span></div>
+    </div>
+
+    <div class="cruceta">
+      <button data-a="arriba" data-repetir class="flecha arriba" aria-label="Arriba">▲</button>
+      <button data-a="izquierda" data-repetir class="flecha izquierda" aria-label="Izquierda">◀</button>
+      <button data-a="derecha" data-repetir class="flecha derecha" aria-label="Derecha">▶</button>
+      <button data-a="abajo" data-repetir class="flecha abajo" aria-label="Abajo">▼</button>
+      <button data-a="ok" class="tecla ok" aria-label="Aceptar">OK</button>
+    </div>
+
+    <div class="fila3">
+      <div class="hueco"><button data-a="atras" class="tecla redonda" aria-label="Atrás">↩</button><span>Atrás</span></div>
+      <div class="hueco"><button data-a="stop" class="tecla redonda" aria-label="Parar">■</button><span>Parar</span></div>
+      <div class="hueco"><button data-a="osd" class="tecla redonda" aria-label="Menú del vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" class="raya"/><path d="M10 7.5v5l4-2.5z"/><rect x="3" y="18.5" width="18" height="2" rx="1"/></svg></button><span>Menú vídeo</span></div>
+    </div>
+
+    <div class="centro">
+      <div class="balancin">
+        <button data-a="vol_mas" data-repetir class="tecla" aria-label="Subir volumen">+</button>
+        <span>VOL</span>
+        <button data-a="vol_menos" data-repetir class="tecla" aria-label="Bajar volumen">−</button>
+      </div>
+      <div class="columna">
+        <button data-a="play_pausa" class="tecla redonda grande" aria-label="Reproducir o pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l8 7-8 7z"/><rect x="14" y="5" width="2.6" height="14"/><rect x="18.4" y="5" width="2.6" height="14"/></svg></button>
+        <div class="hueco"><button data-a="silencio" class="tecla redonda" aria-label="Silencio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9l5 6M21 9l-5 6" class="raya"/></svg></button><span>Silencio</span></div>
+      </div>
+      <div class="balancin">
+        <button data-a="adelante" class="tecla" aria-label="Adelantar 30 segundos">+30</button>
+        <span>SALTO</span>
+        <button data-a="atrasar" class="tecla" aria-label="Atrasar 10 segundos">−10</button>
+      </div>
+    </div>
+
+    <div class="teclas3">
+      <button data-a="subtitulos" class="tecla">Subtítulos</button>
+      <button data-a="sub_siguiente" class="tecla">Otro sub.</button>
+      <button data-a="audio_siguiente" class="tecla">Otro audio</button>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <button id="btn-estado" class="tecla" type="button">¿Qué se está viendo?</button>
+    <div id="estado-aviso" aria-live="polite"></div>
+    <div id="reproduce" hidden aria-live="polite">
+      <div id="titulo"></div>
+      <progress id="progreso" max="1" value="0"></progress>
+      <div id="tiempo"></div>
+    </div>
+  </div>
+
+  <p id="cupo">Hoy has usado 0 de las 250 órdenes que se pueden mandar al día</p>
+
+  <div id="desvincular">
+    <button id="btn-desvincular" class="pequeno" type="button">Desvincular este móvil</button>
+    <div id="confirmar" hidden>
+      <p class="ayuda">¿Seguro? Tendrás que volver a escanear el QR de la tele.</p>
+      <div class="fila centrada">
+        <button id="btn-cancelar" class="tecla" type="button">Cancelar</button>
+        <button id="btn-si" class="tecla primario" type="button">Sí, desvincular</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p class="pie">Loiolink es un sistema más completo: <a href="https://loiolo.io" target="_blank" rel="noopener noreferrer">loiolo.io</a></p>
+
+<script src="espamando.js" defer></script>
+</body>
+</html>
