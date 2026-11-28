@@ -578,6 +578,8 @@
 
     $('btn-desvincular').addEventListener('click', function () {
       $('confirmar').hidden = false;
+      // La confirmación queda al final de la página: se baja hasta ella para que se vean los dos botones
+      try { $('confirmar').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
     });
     $('btn-cancelar').addEventListener('click', function () {
       $('confirmar').hidden = true;
@@ -601,16 +603,20 @@
       limpiarEstado();
       $('mando').hidden = true;
       $('inicio').hidden = false;
+      $('enlace-mal').hidden = true;
       $('confirmar').hidden = true;
       conexion('', '');
       aviso('', '');
     });
 
     // El fragmento (válido o no) se quita siempre de la barra de direcciones: puede llevar la clave
+    var traiaEnlace = location.hash.length > 1;
     var enlace = leerEnlace();
     if (location.hash) history.replaceState(null, '', location.pathname);
     if (enlace) guardar(enlace);
     enlace = enlace || leerGuardado();
     if (enlace) arrancar(enlace);
+    // Un QR mal leído o un enlace cortado: se dice, en vez de quedarse en la pantalla de inicio sin más
+    else if (traiaEnlace) $('enlace-mal').hidden = false;
   }
 })(this);
